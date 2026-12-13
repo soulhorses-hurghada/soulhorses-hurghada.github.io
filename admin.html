@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Soulhorses Hurghada - Bookings</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%8E%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#fbf6ee;--surface:#fff;--text:#2a2118;--muted:#6f6254;--accent:#c4622d;--accent-text:#fff;--line:#eadfce;--ok:#22551f;--okbg:#e6f2e4;--err:#7a2c12;--errbg:#fbe9e3;--warnbg:#fdf3d8;--warn:#6b4c05}
+@media (prefers-color-scheme:dark){:root{--bg:#14100d;--surface:#1f1914;--text:#f4ebdd;--muted:#b3a490;--accent:#e08752;--accent-text:#1a120c;--line:#33291f;--okbg:#1c2f1a;--ok:#bfe0b8;--errbg:#3a1f16;--err:#f3c1ac;--warnbg:#3a2f12;--warn:#f0d79a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 Georgia,"Times New Roman",serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;font-family:system-ui,sans-serif;font-size:15px}
+.brand{font-weight:700;letter-spacing:.04em;text-decoration:none}
+.brand span{font-weight:400;color:var(--muted);margin-left:8px;letter-spacing:0}
+h1{font-size:clamp(24px,5vw,32px);margin:26px 0 6px}
+h2{font-size:20px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 20px;font-size:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+label{display:block;font:600 14px system-ui,sans-serif;color:var(--muted);margin:0 0 6px}
+input,textarea,select{width:100%;font:16px system-ui,sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;-webkit-appearance:none;appearance:none}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.field{margin:0 0 14px}
+button{font:600 16px system-ui,sans-serif;border:0;border-radius:999px;padding:13px 22px;min-height:48px;background:var(--accent);color:var(--accent-text);cursor:pointer}
+button[disabled]{opacity:.55;cursor:default}
+button.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+button.small{padding:9px 14px;min-height:40px;font-size:14px}
+button.linkbtn{background:none;color:var(--accent);padding:0;min-height:0;font-size:15px;text-decoration:underline;border:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.msg{margin:12px 0 0;font:15px system-ui,sans-serif;border-radius:12px;padding:12px 14px;display:none}
+.msg.on{display:block}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.msg.err{background:var(--errbg);color:var(--err)}
+.msg.warn{background:var(--warnbg);color:var(--warn)}
+.small{font:14px system-ui,sans-serif;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.tabs button{background:var(--surface);color:var(--text);border:1px solid var(--line);font-size:14px;padding:9px 14px;min-height:40px}
+.tabs button.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.bk{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.bktop{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:system-ui,sans-serif}
+.bktop b{font-size:17px}
+.chip{font:600 12px system-ui,sans-serif;padding:5px 10px;border-radius:999px;white-space:nowrap;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.chip.pending{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.chip.approved{background:var(--okbg);color:var(--ok);border-color:transparent}
+.chip.rejected{background:var(--errbg);color:var(--err);border-color:transparent}
+.chip.dep{background:var(--okbg);color:var(--ok);border-color:transparent}
+.bkmeta{font:15px system-ui,sans-serif;margin:6px 0 0}
+.bkmeta .sep{color:var(--muted)}
+.bkcontact{font:15px system-ui,sans-serif;margin:8px 0 0}
+.bkcontact a{text-decoration:none;border-bottom:1px solid var(--line)}
+.bknotes{margin:8px 0 0;font-size:16px;color:var(--muted);white-space:pre-wrap}
+.bkacts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0;font-family:system-ui,sans-serif}
+.deprow{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-family:system-ui,sans-serif}
+.deprow input{max-width:120px;min-height:40px;padding:8px 10px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:16px}
+.hr{height:1px;background:var(--line);margin:18px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">SOULHORSES<span>Bookings</span></a><a class="small" href="./" style="text-decoration:none">&larr; Back to site</a></div></header>
+<main class="wrap">
+
+  <section id="authview">
+    <h1 id="authtitle">Owner sign in</h1>
+    <p class="lead" id="authlead">Only the owner can see bookings.</p>
+
+    <div class="panel" id="signinpanel">
+      <form id="loginform">
+        <div class="field"><label for="li-email">Email</label><input id="li-email" type="email" autocomplete="username" inputmode="email" required></div>
+        <div class="field"><label for="li-pass">Password</label><input id="li-pass" type="password" autocomplete="current-password" required></div>
+        <button type="submit" id="libtn">Sign in</button>
+        <p class="small" style="margin:16px 0 0"><button type="button" class="linkbtn" id="forgot">Forgot your password?</button></p>
+      </form>
+      <div class="msg" id="authmsg"></div>
+    </div>
+
+    <div class="panel" id="signuppanel" hidden>
+      <form id="signupform">
+        <div class="field"><label for="su-email">Email</label><input id="su-email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="field"><label for="su-pass">Password (at least 8 characters)</label><input id="su-pass" type="password" autocomplete="new-password" minlength="8" required></div>
+        <button type="submit" id="subtn">Create account</button>
+      </form>
+      <div class="msg" id="signupmsg"></div>
+    </div>
+
+    <div class="panel" id="newpasspanel" hidden>
+      <form id="newpassform">
+        <div class="field"><label for="np-pass">New password (at least 8 characters)</label><input id="np-pass" type="password" autocomplete="new-password" minlength="8" required></div>
+        <button type="submit" id="npbtn">Save new password</button>
+      </form>
+      <div class="msg" id="npmsg"></div>
+    </div>
+
+    <p class="small" style="margin:18px 0 40px">
+      <span id="signuptoggle-wrap">No account yet? <button type="button" class="linkbtn" id="signuptoggle">Create one</button></span>
+    </p>
+  </section>
+
+  <section id="dashview" hidden>
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <h1 style="margin-bottom:0">Bookings</h1>
+      <button class="ghost small" id="signout">Sign out</button>
+    </div>
+    <p class="small" id="whoami" style="margin:6px 0 0"></p>
+
+    <div class="tabs" id="tabs">
+      <button type="button" data-f="pending" class="on">Waiting <span id="c-pending"></span></button>
+      <button type="button" data-f="approved">Approved <span id="c-approved"></span></button>
+      <button type="button" data-f="rejected">Rejected <span id="c-rejected"></span></button>
+      <button type="button" data-f="all">All <span id="c-all"></span></button>
+    </div>
+
+    <div id="list"><div class="empty">Loading&hellip;</div></div>
+
+    <!-- Payment is not switched on yet. When the stable has a Paymob account, replace the
+         "Mark deposit paid" controls below with a Paymob payment link: create the order with
+         Paymob's accept/order API from a small server (never from this page), send the guest to
+         the Paymob iframe URL, and let Paymob's webhook set deposit_paid / deposit_amount /
+         deposit_note on this row instead of the owner doing it by hand. The columns already
+         exist for that. -->
+    <div class="panel" id="accountpanel">
+      <h2>Account</h2>
+      <p class="small">This login is for the owner. Change its email or password here at any time.</p>
+      <div class="hr"></div>
+      <form id="emailform">
+        <div class="field"><label for="ae-email">New email for this login</label><input id="ae-email" type="email" autocomplete="email" inputmode="email" required></div>
+        <button type="submit" id="aebtn" class="ghost">Change email</button>
+        <p class="small" style="margin:10px 0 0">A confirmation link goes to the new address. The change finishes only after it is opened.</p>
+      </form>
+      <div class="msg" id="aemsg"></div>
+      <div class="hr"></div>
+      <form id="passform">
+        <div class="field"><label for="ap-pass">New password</label><input id="ap-pass" type="password" autocomplete="new-password" minlength="8" required></div>
+        <button type="submit" id="apbtn" class="ghost">Change password</button>
+      </form>
+      <div class="msg" id="apmsg"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+var SB={url:'https://ehimdwwurpsjtyjbnqfe.supabase.co',key:'sb_publishable_UPOaHK9BVAj7yfFiax6xnw_e2O1VJr1'};
+var LS='sh_admin_v1';
+var sess=null,BOOKINGS=[],FILTER='pending';
+try{sess=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
+function $(id){return document.getElementById(id)}
+function setSess(s){sess=s;try{if(s){localStorage.setItem(LS,JSON.stringify(s))}else{localStorage.removeItem(LS)}}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
+function msg(id,kind,text){var el=$(id);el.className='msg on '+kind;el.textContent=text}
+function hideMsg(id){var el=$(id);el.className='msg';el.textContent=''}
+
+function tokenValid(){return !!(sess&&sess.access_token&&sess.expires_at&&sess.expires_at-60000>Date.now())}
+function refresh(){
+  if(!sess||!sess.refresh_token)return Promise.reject(new Error('Please sign in again.'));
+  return fetch(SB.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':SB.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:sess.refresh_token})})
+    .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error_description||j.msg||'Please sign in again.');return j})})
+    .then(function(j){setSess({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+(j.expires_in||3600)*1000,email:(j.user&&j.user.email)||sess.email,uid:(j.user&&j.user.id)||sess.uid});return true});
+}
+function api(path,opts,retried){
+  opts=opts||{};
+  var run=function(){
+    var h={'apikey':SB.key,'Content-Type':'application/json'};
+    h['Authorization']='Bearer '+((sess&&sess.access_token)||SB.key);
+    if(opts.headers){for(var k in opts.headers)h[k]=opts.headers[k]}
+    return fetch(SB.url+path,{method:opts.method||'GET',headers:h,body:opts.body});
+  };
+  var p=(tokenValid()?Promise.resolve(true):refresh()).then(run);
+  return p.then(function(r){
+    if(r.status===401&&!retried){return refresh().then(function(){return api(path,opts,true)})}
+    if(r.status===204)return null;
+    return r.text().then(function(t){
+      var j=null;try{j=t?JSON.parse(t):null}catch(e){}
+      if(!r.ok){var m=(j&&(j.message||j.error_description||j.msg||j.hint))||('HTTP '+r.status);var err=new Error(m);err.status=r.status;throw err}
+      return j;
+    });
+  });
+}
+
+function showDash(){
+  $('authview').hidden=true;$('dashview').hidden=false;
+  $('whoami').textContent=sess&&sess.email?('Signed in as '+sess.email):'';
+  return loadBookings();
+}
+function showAuth(){ $('dashview').hidden=true;$('authview').hidden=false; }
+
+function enterDash(){
+  return api('/rest/v1/rpc/am_i_admin',{method:'POST',body:'{}'})
+    .then(function(isAdmin){
+      if(isAdmin!==true){setSess(null);showAuth();throw new Error('This account is not the owner account, so it cannot see bookings. Sign in with the owner email.')}
+      return showDash();
+    });
+}
+
+/* ---- sign in ---- */
+$('loginform').addEventListener('submit',function(e){
+  e.preventDefault();hideMsg('authmsg');
+  var email=$('li-email').value.trim(),pass=$('li-pass').value;
+  if(!email||!pass){msg('authmsg','err','Enter your email and password.');return}
+  $('libtn').disabled=true;
+  fetch(SB.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':SB.key,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pass})})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(res){
+    if(!res.ok){
+      var m=(res.j&&(res.j.error_description||res.j.msg))||'Could not sign in.';
+      if(/confirm/i.test(m))m='This email is not confirmed yet. Open the confirmation link sent to '+email+', then sign in here.';
+      else if(/invalid|credentials/i.test(m))m='Wrong email or password.';
+      throw new Error(m);
+    }
+    setSess({access_token:res.j.access_token,refresh_token:res.j.refresh_token,expires_at:Date.now()+(res.j.expires_in||3600)*1000,email:res.j.user.email,uid:res.j.user.id});
+    return enterDash();
+  })
+  .catch(function(err){msg('authmsg','err',err.message)})
+  .then(function(){$('libtn').disabled=false});
+});
+
+/* ---- forgot password ---- */
+$('forgot').addEventListener('click',function(){
+  var email=$('li-email').value.trim();
+  if(!email){msg('authmsg','warn','Type your email in the box above first, then tap this again.');return}
+  fetch(SB.url+'/auth/v1/recover',{method:'POST',headers:{'apikey':SB.key,'Content-Type':'application/json'},body:JSON.stringify({email:email})})
+  .then(function(r){if(!r.ok)throw new Error('Could not send the reset email.');msg('authmsg','ok','A reset link is on its way to '+email+'. Open it and set a new password.')})
+  .catch(function(e){msg('authmsg','err',e.message)});
+});
+
+/* ---- sign up ---- */
+$('signuptoggle').addEventListener('click',function(){
+  var p=$('signuppanel');p.hidden=!p.hidden;
+  $('authtitle').textContent=p.hidden?'Owner sign in':'Create an account';
+  $('signuptoggle').textContent=p.hidden?'Create one':'Hide';
+});
+$('signupform').addEventListener('submit',function(e){
+  e.preventDefault();hideMsg('signupmsg');
+  var email=$('su-email').value.trim(),pass=$('su-pass').value;
+  if(!email||pass.length<8){msg('signupmsg','err','Enter an email and a password of at least 8 characters.');return}
+  $('subtn').disabled=true;
+  fetch(SB.url+'/auth/v1/signup',{method:'POST',headers:{'apikey':SB.key,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pass})})
+  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(res){
+    if(!res.ok)throw new Error((res.j&&(res.j.msg||res.j.error_description))||'Could not create the account.');
+    if(res.j.access_token){
+      setSess({access_token:res.j.access_token,refresh_token:res.j.refresh_token,expires_at:Date.now()+(res.j.expires_in||3600)*1000,email:res.j.user.email,uid:res.j.user.id});
+      return enterDash();
+    }
+    msg('signupmsg','ok','Account created. Check '+email+' for a confirmation link, open it, then sign in.');
+  })
+  .catch(function(err){msg('signupmsg','err',err.message)})
+  .then(function(){$('subtn').disabled=false});
+});
+
+/* ---- new password (after a reset link) ---- */
+$('newpassform').addEventListener('submit',function(e){
+  e.preventDefault();hideMsg('npmsg');
+  var pass=$('np-pass').value;
+  if(pass.length<8){msg('npmsg','err','Use at least 8 characters.');return}
+  $('npbtn').disabled=true;
+  api('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:pass})})
+  .then(function(){msg('npmsg','ok','Password saved. Signing you in...');return enterDash()})
+  .catch(function(err){msg('npmsg','err',err.message)})
+  .then(function(){$('npbtn').disabled=false});
+});
+
+/* ---- sign out ---- */
+$('signout').addEventListener('click',function(){
+  var t=sess&&sess.access_token;
+  setSess(null);BOOKINGS=[];showAuth();$('li-pass').value='';
+  if(t){fetch(SB.url+'/auth/v1/logout',{method:'POST',headers:{'apikey':SB.key,'Authorization':'Bearer '+t}}).catch(function(){})}
+});
+
+/* ---- change email / password ---- */
+$('emailform').addEventListener('submit',function(e){
+  e.preventDefault();hideMsg('aemsg');
+  var email=$('ae-email').value.trim();
+  if(!email){msg('aemsg','err','Type the new email address.');return}
+  $('aebtn').disabled=true;
+  api('/auth/v1/user',{method:'PUT',body:JSON.stringify({email:email})})
+  .then(function(){msg('aemsg','ok','Confirmation link sent to '+email+'. Open it to finish the change, then sign in with the new address.')})
+  .catch(function(err){msg('aemsg','err',err.message)})
+  .then(function(){$('aebtn').disabled=false});
+});
+$('passform').addEventListener('submit',function(e){
+  e.preventDefault();hideMsg('apmsg');
+  var pass=$('ap-pass').value;
+  if(pass.length<8){msg('apmsg','err','Use at least 8 characters.');return}
+  $('apbtn').disabled=true;
+  api('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:pass})})
+  .then(function(){msg('apmsg','ok','Password changed. Use it next time you sign in.');$('ap-pass').value=''})
+  .catch(function(err){msg('apmsg','err',err.message)})
+  .then(function(){$('apbtn').disabled=false});
+});
+
+/* ---- bookings ---- */
+function fmtDate(d){
+  if(!d)return'';
+  var p=String(d).split('-');var dt=new Date(+p[0],+p[1]-1,+p[2]);
+  var w=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()];
+  var mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()];
+  return w+' '+dt.getDate()+' '+mo+' '+dt.getFullYear();
+}
+function waLink(phone){var d=String(phone||'').replace(/[^0-9]/g,'');return d?('https://wa.me/'+d):''}
+function loadBookings(){
+  return api('/rest/v1/bookings?select=*&order=created_at.desc')
+    .then(function(rows){BOOKINGS=rows||[];render()})
+    .catch(function(err){$('list').innerHTML='<div class="empty">Could not load bookings: '+esc(err.message)+'</div>'});
+}
+function render(){
+  var counts={pending:0,approved:0,rejected:0,all:BOOKINGS.length};
+  BOOKINGS.forEach(function(b){if(counts[b.status]!==undefined)counts[b.status]++});
+  ['pending','approved','rejected','all'].forEach(function(k){var el=$('c-'+k);if(el)el.textContent=counts[k]?('('+counts[k]+')'):''});
+  var rows=BOOKINGS.filter(function(b){return FILTER==='all'||b.status===FILTER});
+  if(!rows.length){$('list').innerHTML='<div class="empty">'+(FILTER==='pending'?'No bookings waiting.':'Nothing here yet.')+'</div>';return}
+  var html='';
+  rows.forEach(function(b){
+    var tel='tel:'+String(b.phone||'').replace(/[^0-9+]/g,'');
+    var wa=waLink(b.phone);
+    html+='<div class="bk" data-id="'+esc(b.id)+'">'
+      +'<div class="bktop"><b>'+esc(b.name)+'</b><span class="chip '+esc(b.status)+'">'+esc(b.status)+'</span></div>'
+      +'<div class="bkmeta">'+esc(b.ride)+'<span class="sep"> &middot; </span>'+esc(fmtDate(b.ride_date))+'<span class="sep"> &middot; </span>'+esc(b.ride_time)+'<span class="sep"> &middot; </span>'+esc(b.people)+' '+(b.people==1?'person':'people')+'</div>'
+      +'<div class="bkcontact"><a href="'+esc(tel)+'">'+esc(b.phone)+'</a>'+(wa?' <span class="sep">&middot;</span> <a href="'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>'
+      +(b.notes?'<p class="bknotes">'+esc(b.notes)+'</p>':'')
+      +(b.deposit_paid?'<div class="bkmeta" style="margin-top:10px"><span class="chip dep">Deposit paid'+(b.deposit_amount?(' &euro;'+esc(b.deposit_amount)):'')+'</span></div>':'')
+      +'<div class="bkacts">'
+        +(b.status!=='approved'?'<button type="button" data-act="approve" data-id="'+esc(b.id)+'">Approve</button>':'')
+        +(b.status!=='rejected'?'<button type="button" class="ghost" data-act="reject" data-id="'+esc(b.id)+'">Reject</button>':'')
+        +(b.status!=='pending'?'<button type="button" class="ghost" data-act="pending" data-id="'+esc(b.id)+'">Move back to waiting</button>':'')
+      +'</div>'
+      +'<div class="deprow"><input type="number" step="0.01" min="0" inputmode="decimal" placeholder="Deposit &euro;" id="dep-'+esc(b.id)+'" value="'+(b.deposit_amount||'')+'">'
+        +'<button type="button" class="ghost small" data-act="deposit" data-id="'+esc(b.id)+'">'+(b.deposit_paid?'Update deposit':'Mark deposit paid')+'</button>'
+        +(b.deposit_paid?'<button type="button" class="small linkbtn" data-act="undeposit" data-id="'+esc(b.id)+'">Clear</button>':'')
+      +'</div>'
+      +'</div>';
+  });
+  $('list').innerHTML=html;
+}
+function patchBooking(id,body){
+  return api('/rest/v1/bookings?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify(body),headers:{'Prefer':'return=representation'}})
+    .then(function(rows){
+      var upd=(rows&&rows[0])||null;
+      if(upd){for(var i=0;i<BOOKINGS.length;i++){if(BOOKINGS[i].id===upd.id){BOOKINGS[i]=upd}}}
+      render();
+    })
+    .catch(function(err){alert('Could not save: '+err.message)});
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('button[data-act]'):null;
+  if(!t)return;
+  var id=t.getAttribute('data-id'),act=t.getAttribute('data-act');
+  if(act==='approve')patchBooking(id,{status:'approved',decided_at:new Date().toISOString()});
+  else if(act==='reject')patchBooking(id,{status:'rejected',decided_at:new Date().toISOString()});
+  else if(act==='pending')patchBooking(id,{status:'pending',decided_at:null});
+  else if(act==='deposit'){
+    var v=$(('dep-'+id))?$(('dep-'+id)).value:'';
+    patchBooking(id,{deposit_paid:true,deposit_amount:v?parseFloat(v):null});
+  }
+  else if(act==='undeposit')patchBooking(id,{deposit_paid:false,deposit_amount:null});
+});
+$('tabs').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button[data-f]'):null;
+  if(!b)return;
+  FILTER=b.getAttribute('data-f');
+  Array.prototype.forEach.call($('tabs').querySelectorAll('button'),function(x){x.className=(x===b?'on':'')});
+  render();
+});
+
+/* ---- links from email (confirm / reset) ---- */
+function absorbLink(){
+  var q=new URLSearchParams(location.hash.replace(/^#/,''));
+  var at=q.get('access_token'),ty=q.get('type'),rt=q.get('refresh_token'),ei=q.get('expires_in');
+  if(at&&ty){
+    setSess({access_token:at,refresh_token:rt||'',expires_at:Date.now()+(parseInt(ei||'3600',10))*1000,email:'',uid:''});
+    history.replaceState(null,'',location.pathname);
+    if(ty==='recovery'){$('signinpanel').hidden=true;$('newpasspanel').hidden=false;$('authtitle').textContent='Set a new password';$('authlead').textContent='Choose a new password for the owner login.';return true}
+    return fetch(SB.url+'/auth/v1/user',{headers:{'apikey':SB.key,'Authorization':'Bearer '+at}})
+      .then(function(r){return r.json()})
+      .then(function(u){sess.email=(u&&u.email)||'';setSess(sess);return enterDash()})
+      .then(function(){return true})
+      .catch(function(){return false});
+  }
+  return false;
+}
+
+/* ---- boot ---- */
+function boot(){
+  if(absorbLink())return;
+  if(sess&&sess.access_token){
+    enterDash().catch(function(){showAuth()});
+  }else{
+    showAuth();
+  }
+}
+boot();
+})();
+</script>
+</body>
+</html>
