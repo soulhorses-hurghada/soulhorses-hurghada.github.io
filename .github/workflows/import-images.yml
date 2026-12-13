@@ -1,0 +1,24 @@
+name: import-images
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch images
+        run: |
+          mkdir -p img
+          for f in logo.png hero.jpg ride-01.jpg ride-02.jpg ride-03.jpg ride-04.jpg ride-05.jpg ride-06.jpg ride-07.jpg ride-08.jpg ride-09.jpg ride-10.jpg ride-11.jpg ride-12.jpg; do
+            curl -fsSL "https://soulhorses-hurghada.netlify.app/img/$f" -o "img/$f"
+          done
+          ls -l img
+      - name: commit
+        run: |
+          git config user.name "soulhorses-bot"
+          git config user.email "soulhorses-bot@users.noreply.github.com"
+          git add img
+          git commit -m "Add site images"
+          git push
