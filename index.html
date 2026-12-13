@@ -71,6 +71,25 @@ html[data-published]:not(.show-tb) #tb{display:none}
 .hero.photo::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:1;pointer-events:none}
 .hero .wrap{position:relative;z-index:2}
 .hero.photo{background:none}
+
+/* --- booking form --- */
+.bk{margin-top:30px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:640px}
+.bkrow{margin:0 0 14px}
+.bk2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.bk2{grid-template-columns:1fr}}
+.bk label{display:block;font:600 14px system-ui,sans-serif;color:var(--muted);margin:0 0 6px}
+.bk input,.bk select,.bk textarea{width:100%;font:16px system-ui,sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;-webkit-appearance:none;appearance:none}
+.bk textarea{min-height:86px;resize:vertical}
+.bk input:focus,.bk select:focus,.bk textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.bk button.btn{border:0;cursor:pointer;width:100%;margin:6px 0 0;font:600 17px system-ui,sans-serif;min-height:52px}
+.bk button.btn[disabled]{opacity:.6;cursor:default}
+.bkhint{font:14px system-ui,sans-serif;color:var(--muted);text-align:center;margin:12px 0 0}
+.bkmsg{margin:0;font:15px system-ui,sans-serif;border-radius:12px}
+.bkmsg:empty{display:none}
+.bkmsg.ok{background:#e6f2e4;color:#22551f;padding:12px 14px;margin-top:12px}
+.bkmsg.err{background:#fbe9e3;color:#7a2c12;padding:12px 14px;margin-top:12px}
+.bkmsg a{font-weight:600}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
   <link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
 </head>
@@ -111,6 +130,53 @@ html[data-published]:not(.show-tb) #tb{display:none}
     <li><strong>Pick your ride.</strong> We suggest the best option and confirm the time.</li>
     <li><strong>Come and ride.</strong> Meet your horse, get a short briefing and enjoy.</li>
   </ol>
+
+  <form id="bookform" class="bk" novalidate>
+    <div class="bkrow">
+      <label for="bk-ride">Ride</label>
+      <select id="bk-ride" name="ride" required>
+        <option value="">Choose your ride</option>
+        <option>Sunset Ride</option>
+        <option>Sunrise Ride</option>
+        <option>Desert Ride</option>
+        <option>Sea Ride</option>
+        <option>Swimming with horses</option>
+        <option>Not sure yet &ndash; help me choose</option>
+      </select>
+    </div>
+    <div class="bkrow bk2">
+      <div><label for="bk-date">Date</label><input id="bk-date" name="date" type="date" required></div>
+      <div><label for="bk-time">Time</label>
+        <select id="bk-time" name="time" required>
+          <option value="">Pick a time</option>
+          <option>05:00 (sunrise)</option>
+          <option>06:00</option>
+          <option>07:00</option>
+          <option>15:00</option>
+          <option>16:00</option>
+          <option>17:00 (sunset)</option>
+          <option>18:00</option>
+          <option>Other time &ndash; we will agree</option>
+        </select>
+      </div>
+    </div>
+    <div class="bkrow bk2">
+      <div><label for="bk-people">How many people</label><input id="bk-people" name="people" type="number" inputmode="numeric" min="1" max="12" step="1" value="2" required></div>
+      <div><label for="bk-name">Your name</label><input id="bk-name" name="name" type="text" autocomplete="name" maxlength="80" required></div>
+    </div>
+    <div class="bkrow">
+      <label for="bk-phone">Phone or WhatsApp</label>
+      <input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="+20 100 000 0000" required>
+    </div>
+    <div class="bkrow">
+      <label for="bk-notes">Anything else? (optional)</label>
+      <textarea id="bk-notes" name="notes" rows="3" maxlength="600" placeholder="Riding level, hotel or pickup point, questions"></textarea>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="bk-web">Website</label><input id="bk-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit" id="bksubmit">Send booking request</button>
+    <p class="bkhint">No payment now. We reply on WhatsApp to confirm, and you pay at the stable.</p>
+    <p id="bkmsg" class="bkmsg" role="status" aria-live="polite"></p>
+  </form>
 </div></section>
 
 <section id="contact" class="band contact"><div class="wrap">
@@ -139,4 +205,41 @@ html[data-published]:not(.show-tb) #tb{display:none}
 </script>
 
 
+
+<script>
+(function(){
+  var SB_URL='https://ehimdwwurpsjtyjbnqfe.supabase.co', SB_KEY='sb_publishable_UPOaHK9BVAj7yfFiax6xnw_e2O1VJr1';
+  var F=document.getElementById('bookform'); if(!F) return;
+  var msg=document.getElementById('bkmsg'), btn=document.getElementById('bksubmit');
+  var dateEl=document.getElementById('bk-date');
+  function pad(n){return n<10?'0'+n:''+n}
+  var today=new Date();
+  dateEl.min=today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
+  function show(kind,html){msg.className='bkmsg '+kind;msg.innerHTML=html}
+  F.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ride=document.getElementById('bk-ride').value;
+    var date=dateEl.value;
+    var time=document.getElementById('bk-time').value;
+    var people=document.getElementById('bk-people').value;
+    var name=document.getElementById('bk-name').value.trim();
+    var phone=document.getElementById('bk-phone').value.trim();
+    var notes=document.getElementById('bk-notes').value.trim();
+    if(document.getElementById('bk-web').value){return} /* bot trap */
+    if(!ride||!date||!time||!people||!name||!phone){show('err','Please fill in the ride, date, time, number of people, your name and phone.');return}
+    if(phone.replace(/[^0-9]/g,'').length<7){show('err','That phone number looks too short. Please check it so we can reply.');return}
+    var payload={ride:ride,ride_date:date,ride_time:time,people:parseInt(people,10)||1,name:name,phone:phone,notes:notes||null};
+    btn.disabled=true;btn.textContent='Sending...';
+    fetch(SB_URL+'/rest/v1/bookings',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(payload)})
+    .then(function(r){if(!r.ok){return r.text().then(function(t){throw new Error(t||('HTTP '+r.status))})}return true})
+    .then(function(){
+      F.reset();document.getElementById('bk-people').value=2;
+      var wa='https://wa.me/201092424258?text='+encodeURIComponent('Hello Soulhorses, I just sent a booking request: '+ride+' on '+date+' at '+time+' for '+people+' '+(people==='1'?'person':'people')+'. My name is '+name+'.');
+      show('ok','Thank you, '+name.replace(/[<>&]/g,'')+'. Your request is saved and we will confirm on WhatsApp. <a href="'+wa+'" target="_blank" rel="noopener">Message us on WhatsApp too</a>');
+    })
+    .catch(function(){show('err','We could not send it just now. Please try again, or <a href="https://wa.me/201092424258?text='+encodeURIComponent('Hello Soulhorses, I would like to book a ride.')+'" target="_blank" rel="noopener">message us on WhatsApp</a>.')})
+    .then(function(){btn.disabled=false;btn.textContent='Send booking request'});
+  });
+})();
+</script>
 </body></html>
