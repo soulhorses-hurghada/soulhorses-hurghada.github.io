@@ -29,6 +29,7 @@ h2{font-size:clamp(23px,4.6vw,30px);margin:34px 0 10px;line-height:1.2}
 h3{font-size:19px;margin:22px 0 6px}
 p,li{max-width:38em}
 .lead{color:var(--muted);max-width:36em}
+.updated{font:14px system-ui,sans-serif;color:var(--muted);margin:0 0 4px}
 ul,ol{padding-left:22px}
 li{margin:0 0 8px}
 .band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:34px 0 0;padding:26px 0}
@@ -40,7 +41,7 @@ th:not(:first-child),td.num{white-space:nowrap}
 td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
-.ph{display:inline-block;background:#fff4d6;color:#6b3d00;border:1.5px dashed #c4622d;border-radius:8px;padding:1px 7px;font:600 14px/1.5 system-ui,sans-serif;text-decoration:none}
+.ph{display:inline;background:#fff4d6;color:#6b3d00;border:1px dashed #c4622d;border-radius:6px;padding:0 5px;font:600 14px/1.6 system-ui,sans-serif;text-decoration:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ph{background:#3a2b0e;color:#ffd89a;border-color:#e08752}}
 p.phblock{background:#fff4d6;color:#6b3d00;border:1.5px dashed #c4622d;border-radius:12px;padding:12px 14px;font:15px/1.55 system-ui,sans-serif;max-width:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) p.phblock{background:#3a2b0e;color:#ffd89a;border-color:#e08752}}
@@ -65,7 +66,7 @@ footer p{margin:0;max-width:none}
 </div></header>
 <main>
 <div class="wrap">
-  <p class="lead">What happens if plans change, if the weather turns, or if you need to cancel. Last updated 15 December 2026.</p>
+  <p class="updated">Last updated 15 December 2026.</p>
 
   <h2>Before you book</h2>
   <p>We confirm every ride with you on WhatsApp before you come: the ride, the date, the time, the number of riders and the total price. If anything about your booking is unclear, ask us before you pay.</p>
@@ -80,11 +81,11 @@ footer p{margin:0;max-width:none}
   </ul>
 
   <h2>If we cancel</h2>
-  <p>Sometimes we have to cancel: bad weather, unsafe conditions, a horse that is not fit to ride, or another safety reason. <span class="ph">[TO CONFIRM: what you offer in that case — another time, or a full refund]</span></p>
+  <p>Sometimes we have to cancel: bad weather, unsafe conditions, a horse that is not fit to ride, or another safety reason. <span class="ph">[TO CONFIRM: what you offer in that case, another time or a full refund]</span></p>
   <p>If we cancel, we tell you as early as we can on the phone number you gave us.</p>
 
   <h2>How refunds are paid</h2>
-  <p class="phblock">[TO CONFIRM: how a refund is paid and how long it takes — for example back to the card you paid with, within a stated number of working days, or in cash at the stable.]</p>
+  <p class="phblock">[TO CONFIRM: how a refund is paid and how long it takes. For example back to the card you paid with, within a stated number of working days, or in cash at the stable.]</p>
 
   <h2>How to cancel</h2>
   <p>Message us on WhatsApp or call us at <a href="tel:+201092424258">+20 109 242 4258</a> and tell us your name, the ride and the date. A message is enough; you do not need to fill in a form. We reply to confirm the cancellation, and the time you sent the message is the time we use.</p>
