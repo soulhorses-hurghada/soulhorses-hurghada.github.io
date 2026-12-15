@@ -67,7 +67,8 @@ button.linkbtn{background:none;color:var(--accent);padding:0;min-height:0;font-s
 
   <section id="authview">
     <h1 id="authtitle">Owner sign in</h1>
-    <p class="lead" id="authlead">Only the owner can see bookings.</p>
+    <p class="lead" id="authlead">This page is for the stable owner only. Sign in to see the booking requests and approve or reject them.</p>
+    <p class="small" id="customernote" style="max-width:34em;margin:0 0 18px">Customers do not need an account and cannot sign in here. They book from the <a href="./">main site</a>, and you reply to them on WhatsApp. There is no sign-up on this page: your owner account already exists.</p>
 
     <div class="panel" id="signinpanel">
       <form id="loginform">
@@ -79,15 +80,6 @@ button.linkbtn{background:none;color:var(--accent);padding:0;min-height:0;font-s
       <div class="msg" id="authmsg"></div>
     </div>
 
-    <div class="panel" id="signuppanel" hidden>
-      <form id="signupform">
-        <div class="field"><label for="su-email">Email</label><input id="su-email" type="email" autocomplete="email" inputmode="email" required></div>
-        <div class="field"><label for="su-pass">Password (at least 8 characters)</label><input id="su-pass" type="password" autocomplete="new-password" minlength="8" required></div>
-        <button type="submit" id="subtn">Create account</button>
-      </form>
-      <div class="msg" id="signupmsg"></div>
-    </div>
-
     <div class="panel" id="newpasspanel" hidden>
       <form id="newpassform">
         <div class="field"><label for="np-pass">New password (at least 8 characters)</label><input id="np-pass" type="password" autocomplete="new-password" minlength="8" required></div>
@@ -96,9 +88,6 @@ button.linkbtn{background:none;color:var(--accent);padding:0;min-height:0;font-s
       <div class="msg" id="npmsg"></div>
     </div>
 
-    <p class="small" style="margin:18px 0 40px">
-      <span id="signuptoggle-wrap">No account yet? <button type="button" class="linkbtn" id="signuptoggle">Create one</button></span>
-    </p>
   </section>
 
   <section id="dashview" hidden>
@@ -226,31 +215,6 @@ $('forgot').addEventListener('click',function(){
   fetch(SB.url+'/auth/v1/recover',{method:'POST',headers:{'apikey':SB.key,'Content-Type':'application/json'},body:JSON.stringify({email:email})})
   .then(function(r){if(!r.ok)throw new Error('Could not send the reset email.');msg('authmsg','ok','A reset link is on its way to '+email+'. Open it and set a new password.')})
   .catch(function(e){msg('authmsg','err',e.message)});
-});
-
-/* ---- sign up ---- */
-$('signuptoggle').addEventListener('click',function(){
-  var p=$('signuppanel');p.hidden=!p.hidden;
-  $('authtitle').textContent=p.hidden?'Owner sign in':'Create an account';
-  $('signuptoggle').textContent=p.hidden?'Create one':'Hide';
-});
-$('signupform').addEventListener('submit',function(e){
-  e.preventDefault();hideMsg('signupmsg');
-  var email=$('su-email').value.trim(),pass=$('su-pass').value;
-  if(!email||pass.length<8){msg('signupmsg','err','Enter an email and a password of at least 8 characters.');return}
-  $('subtn').disabled=true;
-  fetch(SB.url+'/auth/v1/signup',{method:'POST',headers:{'apikey':SB.key,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pass})})
-  .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
-  .then(function(res){
-    if(!res.ok)throw new Error((res.j&&(res.j.msg||res.j.error_description))||'Could not create the account.');
-    if(res.j.access_token){
-      setSess({access_token:res.j.access_token,refresh_token:res.j.refresh_token,expires_at:Date.now()+(res.j.expires_in||3600)*1000,email:res.j.user.email,uid:res.j.user.id});
-      return enterDash();
-    }
-    msg('signupmsg','ok','Account created. Check '+email+' for a confirmation link, open it, then sign in.');
-  })
-  .catch(function(err){msg('signupmsg','err',err.message)})
-  .then(function(){$('subtn').disabled=false});
 });
 
 /* ---- new password (after a reset link) ---- */
