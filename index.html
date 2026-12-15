@@ -45,6 +45,9 @@ h2{font-size:clamp(28px,5vw,40px);margin:0 0 12px}
 .contact .lead{margin:0 auto 26px}
 .reviews{margin-top:22px;font-family:system-ui,sans-serif;font-size:15px;color:var(--muted)}
 footer{padding:28px 0 40px;text-align:center;font-family:system-ui,sans-serif;font-size:14px;color:var(--muted)}
+footer .fnav{justify-content:center;flex-wrap:wrap;gap:6px 18px;padding:0 0 14px}
+footer .fnav a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+footer .fnav a:hover{color:var(--text);border-bottom-color:var(--accent)}
 #tb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#1f1914;padding:10px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:94vw}
 #tb button{font:600 14px system-ui,sans-serif;border:0;border-radius:10px;padding:10px 14px;background:#f4ebdd;color:#1f1914;cursor:pointer}
 #tb button.on{background:#e08752}
@@ -84,6 +87,8 @@ html[data-published]:not(.show-tb) #tb{display:none}
 .bk button.btn{border:0;cursor:pointer;width:100%;margin:6px 0 0;font:600 17px system-ui,sans-serif;min-height:52px}
 .bk button.btn[disabled]{opacity:.6;cursor:default}
 .bkhint{font:14px system-ui,sans-serif;color:var(--muted);text-align:center;margin:12px 0 0}
+.bkconsent{font:14px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 10px}
+.bkconsent a{color:var(--accent);font-weight:600}
 .bkmsg{margin:0;font:15px system-ui,sans-serif;border-radius:12px}
 .bkmsg:empty{display:none}
 .bkmsg.ok{background:#e6f2e4;color:#22551f;padding:12px 14px;margin-top:12px}
@@ -98,7 +103,7 @@ html[data-published]:not(.show-tb) #tb{display:none}
   <img class="heroimg" src="img/hero.jpg" alt="" width="893" height="1600" fetchpriority="high" decoding="async">
   <svg viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" d="M40 180c4-30 2-52 14-74 6-11 8-24 6-38l14 8c10-18 30-26 52-20-10 6-16 14-18 24 14 4 26 14 30 32l-18 4c-4 14-4 28 4 44h-22c-4-14-10-24-22-28-8 8-8 28-4 46z"></path></svg>
   <div class="wrap">
-    <nav><a class="logo" href="#top"><img src="img/logo.png" alt="Soulhorses logo" width="180" height="180" decoding="async">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; SOULHORSES HURGHADA<br></a><span><a class="link" href="#rides">Rides</a><a class="link" href="#book">Book</a><a class="link" href="#contact">Contact</a></span></nav>
+    <nav><a class="logo" href="#top"><img src="img/logo.png" alt="Soulhorses logo" width="180" height="180" decoding="async">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; SOULHORSES HURGHADA<br></a><span><a class="link" href="#rides">Rides</a><a class="link" href="prices.html">Prices</a><a class="link" href="#book">Book</a><a class="link" href="#contact">Contact</a></span></nav>
     <h1 id="top">Ride free in Hurghada.</h1>
     <p>Arabian horses, open desert and the Red Sea shore. Rides for first-timers and experienced riders, guided with care.</p>
     <a class="btn" href="https://wa.me/201092424258?text=Hello%20Soulhorses%2C%20I%27d%20like%20to%20book%20a%20ride." target="_blank" rel="noopener">Book on WhatsApp</a>
@@ -113,7 +118,7 @@ html[data-published]:not(.show-tb) #tb{display:none}
 
 <section id="rides" class="band"><div class="wrap">
   <h2>Choose your ride</h2>
-  <p class="lead">Ask us for the current options and times.</p>
+  <p class="lead">Ask us for the current options and times. Every ride and its price is on the <a href="prices.html">prices page</a>.</p>
   <p>Popular choices:</p>
   <div class="grid">
     <div class="card"><div class="ic">🌅</div><h3>Sunset Ride or Sunrise Ride<div class="price">20 € / hr &middot; 35 € / 2hrs</div></h3><p>Golden Hour, cooler air and the best photos of your trip.</p><div class="pics"><div class="pic"><img src="img/ride-01.jpg" alt="Ride photo" width="760" height="768" loading="lazy" decoding="async"></div><div class="pic"><img src="img/ride-02.jpg" alt="Ride photo" width="722" height="900" loading="lazy" decoding="async"></div><div class="pic"><img src="img/ride-03.jpg" alt="Ride photo" width="760" height="751" loading="lazy" decoding="async"></div></div></div>
@@ -173,6 +178,7 @@ html[data-published]:not(.show-tb) #tb{display:none}
       <textarea id="bk-notes" name="notes" rows="3" maxlength="600" placeholder="Riding level, hotel or pickup point, questions"></textarea>
     </div>
     <div class="hp" aria-hidden="true"><label for="bk-web">Website</label><input id="bk-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <p class="bkconsent">By sending this form you agree to our <a href="privacy.html">privacy policy</a> and our <a href="refunds.html">refund and cancellation policy</a>.</p>
     <button class="btn" type="submit" id="bksubmit">Send booking request</button>
     <p class="bkhint">No payment now. We reply on WhatsApp to confirm, and you pay at the stable.</p>
     <p id="bkmsg" class="bkmsg" role="status" aria-live="polite"></p>
@@ -188,7 +194,17 @@ html[data-published]:not(.show-tb) #tb{display:none}
   <p class="reviews">Rode with us? A Google review means the world to a small stable. <a href="https://www.google.com/maps/search/?api=1&amp;query=soulhorses+hurghada" target="_blank" rel="noopener">Search “soulhorses hurghada” on Google Maps</a> and tell others about your ride. ⭐</p>
 </div></section>
 
-<footer>© Soulhorses Hurghada · Hurghada, Egypt</footer>
+<footer><div class="wrap">
+  <nav class="fnav">
+    <a href="index.html">Home</a>
+    <a href="prices.html">Prices</a>
+    <a href="refunds.html">Refunds &amp; cancellation</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <p>© Soulhorses Hurghada · Hurghada, Egypt · <a href="tel:+201092424258">+20 109 242 4258</a></p>
+</div></footer>
 
 <script>
 (function(){
